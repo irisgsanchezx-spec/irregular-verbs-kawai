@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8b6d2">
+<title>🌸 Irregular Verbs Kawaii 🌸</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd9e8, #ffeef6, #f8d9ff);
+    color: #6b3650;
+    overflow-x: hidden;
+}
+
+/* Decoración */
+.decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.decor span {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.7;
+    animation: flotar 5s infinite ease-in-out;
+}
+
+.decor span:nth-child(1) { left: 5%; top: 10%; }
+.decor span:nth-child(2) { left: 15%; top: 75%; animation-delay: 1s; }
+.decor span:nth-child(3) { right: 8%; top: 15%; animation-delay: 2s; }
+.decor span:nth-child(4) { right: 15%; top: 75%; animation-delay: 1.5s; }
+.decor span:nth-child(5) { left: 45%; top: 5%; animation-delay: .5s; }
+.decor span:nth-child(6) { right: 45%; bottom: 5%; animation-delay: 2.5s; }
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Contenedor */
+.game {
+    position: relative;
+    z-index: 1;
+    width: 94%;
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 0 40px;
+}
+
+/* Pantallas */
+.screen {
+    background: rgba(255,255,255,0.88);
+    border: 4px solid #f3a8c7;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(180, 90, 130, .2);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Títulos */
+h1 {
+    color: #d95d91;
+    font-size: clamp(2rem, 7vw, 4rem);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #ffd2e4;
+}
+
+h2 {
+    color: #d95d91;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+}
+
+/* Botones */
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform .15s, box-shadow .15s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.main-btn {
+    background: linear-gradient(135deg, #f58db9, #d9679b);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 0 #b94f7f;
+    margin: 8px;
+}
+
+.study-btn {
+    background: #ffe0ec;
+    color: #b94f7f;
+    padding: 13px 25px;
+    border-radius: 22px;
+    margin: 8px;
+}
+
+/* Información */
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.info-box {
+    background: #fff0f6;
+    border: 2px solid #f4b5ce;
+    border-radius: 18px;
+    padding: 10px 16px;
+    font-weight: bold;
+    flex: 1;
+    min-width: 120px;
+}
+
+#lives {
+    color: #df548d;
+    letter-spacing: 2px;
+}
+
+/* Pregunta */
+.question-card {
+    background: linear-gradient(145deg, #fff8fb, #ffeaf3);
+    border: 3px solid #f5b3cd;
+    border-radius: 25px;
+    padding: 25px;
+    margin: 15px 0;
+}
+
+.question-label {
+    font-size: 1rem;
+    color: #9c6078;
+}
+
+.verb {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+    color: #d6538a;
+    font-weight: bold;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+.question {
+    font-size: 1.2rem;
+}
+
+/* Respuestas */
+.answers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.answer {
+    background: #ffd5e6;
+    color: #843d5c;
+    border: 3px solid #f1a8c5;
+    padding: 18px 10px;
+    border-radius: 20px;
+    font-size: 1.15rem;
+    min-height: 65px;
+    box-shadow: 0 4px 0 #dda0b9;
+}
+
+.answer:hover {
+    background: #ffc1da;
+}
+
+.correct {
+    background: #c8f4d4 !important;
+    border-color: #7dcc94 !important;
+    color: #39724b !important;
+}
+
+.wrong {
+    background: #ffd0d0 !important;
+    border-color: #e98d8d !important;
+    color: #914949 !important;
+}
+
+/* Barra de tiempo */
+.timer-container {
+    background: #f5d6e4;
+    border-radius: 20px;
+    height: 16px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#timerBar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #e875a4, #f5a8c5);
+    transition: width .2s linear;
+}
+
+/* Mensaje */
+#feedback {
+    min-height: 32px;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Estudio */
+.verb-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+    border-radius: 20px;
+}
+
+.verb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 12px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: #fff0f6;
+}
+
+.verb-row:nth-child(even) {
+    background: #ffe4ef;
+}
+
+.verb-row strong {
+    color: #ce5b8b;
+}
+
+/* Resultado */
+.result-score {
+    font-size: 4rem;
+    color: #d6538a;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.message {
+    font-size: 1.2rem;
+    margin: 15px 0 25px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .screen {
+        padding: 20px 14px;
+        border-radius: 24px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .answer {
+        padding: 16px;
+    }
+
+    .info {
+        flex-direction: column;
+    }
+
+    .info-box {
+        width: 100%;
+    }
+
+    .verb-row {
+        font-size: .9rem;
+    }
+
+    .main-btn {
+        width: 90%;
+    }
+}
+
+@media (min-width: 651px) {
+    .answer {
+        min-height: 90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor">
+    <span>💗</span>
+    <span>🌸</span>
+    <span>💕</span>
+    <span>🌷</span>
+    <span>💖</span>
+    <span>🌼</span>
+</div>
+
+<div class="game">
+
+    <!-- INICIO -->
+    <section id="startScreen" class="screen">
+        <h1>🌸 Irregular Verbs 🌸</h1>
+
+        <p class="subtitle">
+            💗 Kawaii Past Simple Challenge 💗
+        </p>
+
+        <p>
+            Aprende y practica los verbos irregulares
+            en pasado simple mientras juegas.
+        </p>
+
+        <br>
+
+        <p>❤️❤️❤️❤️❤️</p>
+        <p><strong>¡Tienes 5 vidas!</strong></p>
+
+        <br>
+
+        <button class="main-btn" onclick="startGame()">
+            🎀 JUGAR 🎀
+        </button>
+
+        <button class="study-btn" onclick="showStudy()">
+            📚 Estudiar verbos
+        </button>
+    </section>
+
+    <!-- ESTUDIO -->
+    <section id="studyScreen" class="screen hidden">
+        <h2>📚 Tabla de verbos</h2>
+
+        <p>
+            Repasa estos verbos antes de comenzar el desafío. 🌷
+        </p>
+
+        <div class="verb-list" id="verbList"></div>
+
+        <button class="main-btn" onclick="backHome()">
+            💗 Volver
+        </button>
+
+        <button class="study-btn" onclick="startGame()">
+            🎮 Jugar
+        </button>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="gameScreen" class="screen hidden">
+
+        <div class="info">
+
+            <div class="info-box">
+                ⭐ Puntos:
+                <span id="score">0</span>
+            </div>
+
+            <div class="info-box">
+                ❤️ Vidas:
+                <span id="lives">❤️❤️❤️❤️❤️</span>
+            </div>
+
+            <div class="info-box">
+                🌸 Pregunta:
+                <span id="questionNumber">1</span>
+            </div>
+
+        </div>
+
+        <div class="timer-container">
+            <div id="timerBar"></div>
+        </div>
+
+        <div class="question-card">
+
+            <div class="question-label">
+                ¿Cuál es el pasado simple?
+            </div>
+
+            <div id="verb" class="verb">
+                GO
+            </div>
+
+            <div class="question">
+                Elige la respuesta correcta 🌷
+            </div>
+
+        </div>
+
+        <div id="answers" class="answers"></div>
+
+        <div id="feedback"></div>
+
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="resultScreen" class="screen hidden">
+
+        <h1>🌸 ¡Terminaste! 🌸</h1>
+
+        <p class="result-score" id="finalScore">
+            0
+        </p>
+
+        <p id="finalMessage" class="message"></p>
+
+        <p id="finalLives"></p>
+
+        <button class="main-btn" onclick="startGame()">
+            🔄 Jugar otra vez
+        </button>
+
+        <button class="study-btn" onclick="showStudy()">
+            📚 Repasar verbos
+        </button>
+
+    </section>
+
+</div>
+
+<script>
+
+/* =========================================
+   LISTA DE VERBOS IRREGULARES
+========================================= */
+
+const verbs = [
+    {base:"go", past:"went"},
+    {base:"eat", past:"ate"},
+    {base:"see", past:"saw"},
+    {base:"have", past:"had"},
+    {base:"make", past:"made"},
+    {base:"take", past:"took"},
+    {base:"come", past:"came"},
+    {base:"buy", past:"bought"},
+    {base:"write", past:"wrote"},
+    {base:"speak", past:"spoke"},
+    {base:"drink", past:"drank"},
+    {base:"give", past:"gave"},
+    {base:"find", past:"found"},
+    {base:"know", past:"knew"},
+    {base:"think", past:"thought"},
+    {base:"bring", past:"brought"},
+    {base:"teach", past:"taught"},
+    {base:"read", past:"read"},
+    {base:"run", past:"ran"},
+    {base:"sleep", past:"slept"},
+    {base:"feel", past:"felt"},
+    {base:"leave", past:"left"},
+    {base:"meet", past:"met"},
+    {base:"get", past:"got"},
+    {base:"give", past:"gave"},
+    {base:"tell", past:"told"},
+    {base:"sell", past:"sold"},
+    {base:"send", past:"sent"},
+    {base:"sit", past:"sat"},
+    {base:"stand", past:"stood"},
+    {base:"swim", past:"swam"},
+    {base:"sing", past:"sang"},
+    {base:"begin", past:"began"},
+    {base:"break", past:"broke"},
+    {base:"choose", past:"chose"},
+    {base:"drive", past:"drove"},
+    {base:"fall", past:"fell"},
+    {base:"fly", past:"flew"},
+    {base:"forget", past:"forgot"},
+    {base:"grow", past:"grew"},
+    {base:"hear", past:"heard"},
+    {base:"hold", past:"held"},
+    {base:"keep", past:"kept"},
+    {base:"lose", past:"lost"},
+    {base:"pay", past:"paid"},
+    {base:"put", past:"put"},
+    {base:"ride", past:"rode"},
+    {base:"ring", past:"rang"},
+    {base:"say", past:"said"},
+    {base:"show", past:"showed"},
+    {base:"steal", past:"stole"},
+    {base:"understand", past:"understood"}
+];
+
+
+/* =========================================
+   VARIABLES DEL JUEGO
+========================================= */
+
+let score = 0;
+let lives = 5;
+let currentQuestion = 0;
+let questions = [];
+let timer;
+let timeLeft;
+let answering = false;
+
+const TOTAL_QUESTIONS = 15;
+const TIME_PER_QUESTION = 10;
+
+
+/* =========================================
+   CAMBIAR DE PANTALLA
+========================================= */
+
+function hideScreens() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("studyScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+}
+
+function backHome() {
+    hideScreens();
+    document.getElementById("startScreen").classList.remove("hidden");
+}
+
+
+/* =========================================
+   TABLA DE ESTUDIO
+========================================= */
+
+function showStudy() {
+
+    hideScreens();
+
+    document.getElementById("studyScreen").classList.remove("hidden");
+
+    const list = document.getElementById("verbList");
+
+    list.innerHTML = `
+        <div class="verb-row">
+            <strong>Base</strong>
+            <strong>Past Simple</strong>
+            <strong>Significado</strong>
+        </div>
+    `;
+
+    verbs.forEach(v => {
+
+        const row = document.createElement("div");
+
+        row.className = "verb-row";
+
+        row.innerHTML = `
+            <span>${v.base}</span>
+            <strong>${v.past}</strong>
+            <span>${translateVerb(v.base)}</span>
+        `;
+
+        list.appendChild(row);
+    });
+}
+
+
+/* =========================================
+   SIGNIFICADOS
+========================================= */
+
+function translateVerb(word) {
+
+    const meanings = {
+        go:"ir",
+        eat:"comer",
+        see:"ver",
+        have:"tener",
+        make:"hacer",
+        take:"tomar / llevar",
+        come:"venir",
+        buy:"comprar",
+        write:"escribir",
+        speak:"hablar",
+        drink:"beber",
+        give:"dar",
+        find:"encontrar",
+        know:"saber / conocer",
+        think:"pensar",
+        bring:"traer",
+        teach:"enseñar",
+        read:"leer",
+        run:"correr",
+        sleep:"dormir",
+        feel:"sentir",
+        leave:"salir / dejar",
+        meet:"conocer / reunirse",
+        get:"obtener",
+        tell:"decir / contar",
+        sell:"vender",
+        send:"enviar",
+        sit:"sentarse",
+        stand:"estar de pie",
+        swim:"nadar",
+        sing:"cantar",
+        begin:"comenzar",
+        break:"romper",
+        choose:"elegir",
+        drive:"conducir",
+        fall:"caer",
+        fly:"volar",
+        forget:"olvidar",
+        grow:"crecer",
+        hear:"escuchar / oír",
+        hold:"sostener",
+        keep:"mantener",
+        lose:"perder",
+        pay:"pagar",
+        put:"poner",
+        ride:"montar",
+        ring:"sonar",
+        say:"decir",
+        show:"mostrar",
+        steal:"robar",
+        understand:"entender"
+    };
+
+    return meanings[word] || "";
+}
+
+
+/* =========================================
+   INICIAR JUEGO
+========================================= */
+
+function startGame() {
+
+    hideScreens();
+
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    score = 0;
+    lives = 5;
+    currentQuestion = 0;
+
+    questions = shuffle([...verbs]).slice(0, TOTAL_QUESTIONS);
+
+    updateInfo();
+
+    nextQuestion();
+}
+
+
+/* =========================================
+   SIGUIENTE PREGUNTA
+========================================= */
+
+function nextQuestion() {
+
+    clearInterval(timer);
+
+    if (lives <= 0 || currentQuestion >= questions.length) {
+        endGame();
+        return;
+    }
+
+    answering = true;
+
+    const current = questions[currentQuestion];
+
+    document.getElementById("verb").textContent =
+        current.base.toUpperCase();
+
+    document.getElementById("questionNumber").textContent =
+        `${currentQuestion + 1}/${questions.length}`;
+
+    document.getElementById("feedback").textContent = "";
+
+    createAnswers(current);
+
+    startTimer();
+}
+
+
+/* =========================================
+   CREAR RESPUESTAS
+========================================= */
+
+function createAnswers(correctVerb) {
+
+    let answers = [correctVerb.past];
+
+    const incorrect = verbs
+        .filter(v => v.past !== correctVerb.past)
+        .map(v => v.past);
+
+    answers.push(...shuffle(incorrect).slice(0, 2));
+
+    answers = shuffle(answers);
+
+    const container = document.getElementById("answers");
+
+    container.innerHTML = "";
+
+    answers.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent = answer.toUpperCase();
+
+        button.onclick = () => checkAnswer(
+            answer,
+            correctVerb.past,
+            button
+        );
+
+        container.appendChild(button);
+    });
+}
+
+
+/* =========================================
+   COMPROBAR RESPUESTA
+========================================= */
+
+function checkAnswer(answer, correct, selectedButton) {
+
+    if (!answering) return;
+
+    answering = false;
+
+    clearInterval(timer);
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    if (answer === correct) {
+
+        selectedButton.classList.add("correct");
+
+        score += 100;
+
+        document.getElementById("feedback").textContent =
+            "💗 ¡Correcto! ¡Muy bien! 🌸";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        buttons.forEach(button => {
+
+            if (button.textContent.toLowerCase() === correct) {
+                button.classList.add("correct");
+            }
+
+        });
+
+        loseLife();
+
+        document.getElementById("feedback").textContent =
+            `🌷 Incorrecto. La respuesta era ${correct.toUpperCase()}.`;
+    }
+
+    updateInfo();
+
+    setTimeout(() => {
+
+        currentQuestion++;
+
+        nextQuestion();
+
+    }, 1300);
+}
+
+
+/* =========================================
+   PERDER VIDA
+========================================= */
+
+function loseLife() {
+
+    lives--;
+
+    updateInfo();
+}
+
+
+/* =========================================
+   TEMPORIZADOR
+========================================= */
+
+function startTimer() {
+
+    timeLeft = TIME_PER_QUESTION;
+
+    updateTimer();
+
+    timer = setInterval(() => {
+
+        timeLeft -= .1;
+
+        updateTimer();
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            if (!answering) return;
+
+            answering = false;
+
+            loseLife();
+
+            document.getElementById("feedback").textContent =
+                "⏰ ¡Se acabó el tiempo! 💕";
+
+            const buttons =
+                document.querySelectorAll(".answer");
+
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+
+            setTimeout(() => {
+
+                currentQuestion++;
+
+                nextQuestion();
+
+            }, 1300);
+        }
+
+    }, 100);
+}
+
+
+function updateTimer() {
+
+    const percentage =
+        Math.max(0, (timeLeft / TIME_PER_QUESTION) * 100);
+
+    document.getElementById("timerBar").style.width =
+        percentage + "%";
+}
+
+
+/* =========================================
+   ACTUALIZAR INFORMACIÓN
+========================================= */
+
+function updateInfo() {
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("lives").textContent =
+        "❤️".repeat(lives) +
+        "♡".repeat(5 - lives);
+}
+
+
+/* =========================================
+   FINAL DEL JUEGO
+========================================= */
+
+function endGame() {
+
+    clearInterval(timer);
+
+    hideScreens();
+
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        score;
+
+    document.getElementById("finalLives").textContent =
+        `❤️ Vidas restantes: ${lives}`;
+
+    let message = "";
+
+    if (score >= 1300) {
+        message =
+            "🌸 ¡Excelente! Dominas muy bien los verbos irregulares. 💗";
+    } else if (score >= 900) {
+        message =
+            "🎀 ¡Muy bien! Tienes un buen conocimiento de los verbos.";
+    } else if (score >= 500) {
+        message =
+            "🌷 ¡Buen trabajo! Sigue practicando y mejorarás mucho.";
+    } else {
+        message =
+            "💗 ¡No te rindas! Repasa la tabla y vuelve a intentarlo.";
+    }
+
+    document.getElementById("finalMessage").textContent =
+        message;
+}
+
+
+/* =========================================
+   MEZCLAR ARRAY
+========================================= */
+
+function shuffle(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] =
+            [array[j], array[i]];
+    }
+
+    return array;
+}
+
+</script>
+
+</body>
+  </html>
